@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osteoporosis Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9fafb;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        /* Header Styling */
+        header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        /* Form Styling */
+        .upload-form {
+            margin-top: 20px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .file-label {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .file-label:hover {
+            background-color: #2980b9;
+        }
+
+        .file-label span {
+            margin-right: 10px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .submit-btn {
+            display: inline-block;
+            background-color: #27ae60;
+            color: white;
+            font-weight: 600;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #1e8449;
+        }
+
+        /* Result Section */
+        .result-section {
+            margin-top: 30px;
+            text-align: center;
+            padding: 20px;
+            background-color: #f4f6f8;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .result-section h2 {
+            font-size: 24px;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+
+        .result-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #16a085;
+        }
+
+        .error-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #e74c3c;
+        }
+
+        .image-preview {
+            margin-top: 15px;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #95a5a6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Osteoporosis Detection</h1>
+            <p>Upload an X-ray image to detect signs of osteoporosis using AI technology.</p>
+        </header>
+
+        <main>
+            <form action="/predict" method="POST" enctype="multipart/form-data" class="upload-form">
+                <div class="file-input-wrapper">
+                    <label for="file-upload" class="file-label">
+                        <span>Select Image</span>
+                        <input type="file" id="file-upload" name="file" accept="image/*" required>
+                    </label>
+                </div>
+                <button type="submit" class="submit-btn">Analyze</button>
+            </form>
+
+            {% if prediction_text %}
+            <div class="result-section">
+                <h2>Result</h2>
+                <p class="result-text">{{ prediction_text }}</p>
+                {% if uploaded_image %}
+                <div class="image-preview">
+                    <img src="{{ url_for('static', filename='uploads/' + uploaded_image) }}" alt="Uploaded Image">
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            {% if error_message %}
+            <div class="result-section">
+                <h2>Error</h2>
+                <p class="error-text">{{ error_message }}</p>
+            </div>
+            {% endif %}
+        </main>
+
+        <footer>
+            <p>2025 OsteoAI | Powered by Machine Learning</p>
+        </footer>
+    </div>
+</body>
+</html>
